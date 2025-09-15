@@ -1,0 +1,43 @@
+{
+    "name": "@bwisemedia/bwise-logger",
+    "version": "0.1.0",
+    "description": "Winston-based logger with TCP/HTTP transports (ESM + CJS).",
+    "type": "module",
+    "main": "./dist/index.cjs",
+    "module": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "import": "./dist/index.js",
+            "require": "./dist/index.cjs",
+            "types": "./dist/index.d.ts"
+        }
+    },
+    "files": ["dist/"],
+    "scripts": {
+        "build": "tsup src/index.js --format esm,cjs --dts --clean",
+        "prepublishOnly": "npm run build",
+        "dev": "tsup src/index.js --format esm,cjs --dts --watch"
+    },
+    "keywords": ["logger", "winston", "esm", "cjs"],
+    "author": "bwisemedia",
+    "license": "MIT",
+    "engines": { "node": ">=18" },
+    "publishConfig": { "access": "public" },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/bwisemedia/bwise-logger.git"
+    },
+    "bugs": { "url": "https://github.com/bwisemedia/bwise-logger/issues" },
+    "homepage": "https://github.com/bwisemedia/bwise-logger#readme",
+    "dependencies": {
+        "axios": "^1.7.7",
+        "dotenv": "^16.4.5",
+        "winston": "^3.13.0",
+        "winston-transport": "^4.8.0"
+    },
+    "devDependencies": {
+        "tsup": "^8.2.4",
+        "typescript": "^5.6.3"
+    }
+}
