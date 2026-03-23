@@ -39,10 +39,10 @@ export default class TcpTransport extends Transport {
         const splat = info[Symbol.for('splat')]?.[0] || {};
         
         const payload = {
-            timestamp: info.timestamp || new Date().toISOString(),
-            level: info.level,
+            '@timestamp': info.timestamp || new Date().toISOString(),
+            log: { level: info.level },
             message: info.message,
-            app: process.env.APP_NAME || 'unknown-app',
+            application: process.env.APP_NAME || 'unknown-app',
             environment: process.env.APP_ENV || 'development',
             ...splat
         };

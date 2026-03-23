@@ -1,5 +1,5 @@
 import winston from 'winston';
-import path, { join } from 'path';
+import { join } from 'path';
 import dotenv from 'dotenv';
 import TcpTransport from './transports/tcp-transport.js';
 import HttpTransport from './transports/http-transport.js';
@@ -11,6 +11,10 @@ const logsDir = join(projectRoot, 'logs');
 
 const app = process.env.APP_NAME || 'unknown-app';
 const environment = process.env.APP_ENV || 'development';
+const standardOutput =
+    (process.env.STANDARD_OUTPUT || 'standard').toLowerCase() === 'json'
+        ? 'json'
+        : 'standard';
 
 // by default is active
 const sendLogsToElk = process.env.LOGGER_SEND_TO_ELK ? process.env.LOGGER_SEND_TO_ELK === 'true' : true; 
@@ -31,15 +35,32 @@ const jsonFormat = winston.format.combine(
     winston.format.errors({ stack: true }),
     winston.format((info) => {
         const dynamicMeta = info[Symbol.for('splat')]?.[0] || {};
-        return {
+        const levelValue = info.level || info[Symbol.for('level')] || 'info';
+        const {
+            timestamp,
+            app: incomingApp,
+            ...rest
+        } = {
             ...info,
-            ...dynamicMeta,
-            app,
+            ...dynamicMeta
+        };
+
+        return {
+            ...rest,
+            '@timestamp': timestamp,
+            log: { level: levelValue },
+            application: incomingApp || app,
             environment
         };
     })(),
+    winston.format((info) => {
+        delete info.level;
+        return info;
+    })(),
     winston.format.json()
 );
+
+const standardConsoleFormat = standardOutput === 'json' ? jsonFormat : consoleFormat;
 
 // === TRANSPORTS ===
 const transports = [
@@ -57,7 +78,7 @@ const transports = [
         format: jsonFormat
     }),
     new winston.transports.Console({
-        format: consoleFormat
+        format: standardConsoleFormat
     })
 ];
 

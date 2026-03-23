@@ -1,0 +1,8 @@
+FROM node:20-bookworm-slim
+
+WORKDIR /workspace
+
+# Keep container lightweight while still supporting local mount workflow.
+ENV NODE_ENV=development
+
+CMD ["bash", "-lc", "npm install --silent && npm run build --silent && node scripts/docker-log-smoke.mjs"]

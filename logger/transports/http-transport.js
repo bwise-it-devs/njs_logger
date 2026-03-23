@@ -15,10 +15,10 @@ class HttpTransport extends Transport {
         try {
             const splat = info[Symbol.for('splat')]?.[0] || {};
             const payload = {
-                level: info.level,
                 message: info.message,
-                timestamp: info.timestamp || new Date().toISOString(),
-                app: process.env.APP_NAME || 'unknown-app',
+                '@timestamp': info.timestamp || new Date().toISOString(),
+                log: { level: info.level },
+                application: process.env.APP_NAME || 'unknown-app',
                 environment: process.env.APP_ENV || 'development',
                 ...splat
             };
