@@ -1,6 +1,6 @@
 {
     "name": "@bwisemedia/njs-logger",
-    "version": "0.1.2",
+    "version": "0.2.0",
     "description": "Winston-based logger with TCP/HTTP transports (ESM + CJS).",
     "type": "module",
     "main": "./dist/index.cjs",
